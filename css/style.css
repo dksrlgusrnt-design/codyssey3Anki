@@ -442,6 +442,55 @@ body.light-mode .about-text h3 {
     border-radius: 6px;
 }
 
+
+/* ========================================
+   라이트모드 형광 그린 글자 가독성 개선
+======================================== */
+
+/* Hero - HELLO, WORLD! */
+body.light-mode .hero-label {
+    display: inline-block;
+    background-color: #171717;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+/* 상단 메뉴 Hover */
+body.light-mode .nav-menu a:hover {
+    background-color: #171717;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* 테마 전환 버튼 */
+body.light-mode .nav-actions button {
+    background-color: #171717;
+    color: var(--neon);
+    border-color: #171717;
+}
+
+/* Projects 제목 */
+body.light-mode .project-card h3 {
+    display: inline-block;
+    background-color: #171717;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+/* 프로젝트 언어 및 별점 표시 */
+body.light-mode .project-card span {
+    background-color: #171717;
+    color: var(--neon);
+}
+
+/* Social 링크 Hover */
+body.light-mode .social-links a:hover {
+    display: inline-block;
+    background-color: #171717;
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
 /* ========================================
    12. 반응형 디자인
 ======================================== */
@@ -566,4 +615,19 @@ body.light-mode .about-text h3 {
 /* 마우스를 올렸을 때 */
 #scroll-top:hover {
     transform: translateY(-5px);
+}
+
+/* ========================================
+   스크롤 애니메이션 (Scroll Reveal)
+======================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
 }

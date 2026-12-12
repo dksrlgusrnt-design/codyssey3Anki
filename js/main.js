@@ -1,18 +1,52 @@
+
 /* ========================================
-   1. 다크모드 / 라이트모드 전환
+   1. 다크모드 / 라이트모드 전환 및 상태 저장
 ======================================== */
 
+// HTML 요소 가져오기
 const themeToggle = document.getElementById("theme-toggle");
 
-themeToggle.addEventListener("click", () => {
+// 저장된 테마 설정 불러오기
+const savedTheme = localStorage.getItem("theme");
 
-    document.body.classList.toggle("light-mode");
+// 저장된 테마가 라이트 모드라면 적용
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+}
 
-    const isLightMode = document.body.classList.contains("light-mode");
+// 현재 테마에 맞게 버튼 아이콘 설정
+function updateThemeIcon() {
+
+    const isLightMode =
+        document.body.classList.contains("light-mode");
 
     themeToggle.textContent = isLightMode ? "🌙" : "☀";
+}
+
+// 페이지 최초 실행 시 아이콘 설정
+updateThemeIcon();
+
+// 테마 전환 버튼 클릭 이벤트
+themeToggle.addEventListener("click", () => {
+
+    // 테마 전환
+    document.body.classList.toggle("light-mode");
+
+    // 현재 테마 확인
+    const isLightMode =
+        document.body.classList.contains("light-mode");
+
+    // 로컬스토리지에 테마 저장
+    localStorage.setItem(
+        "theme",
+        isLightMode ? "light" : "dark"
+    );
+
+    // 버튼 아이콘 변경
+    updateThemeIcon();
 
 });
+
 
 /* ========================================
    2. 모바일 메뉴 열기 / 닫기
@@ -161,8 +195,9 @@ async function loadGitHubProjects() {
 // 페이지 로딩 후 프로젝트 불러오기
 loadGitHubProjects();
 
+
 /* ========================================
-   4. Contact 폼 입력 검증
+   4. Contact 폼 입력 검증 및 이메일 전송
 ======================================== */
 
 // HTML 요소 가져오기
@@ -178,6 +213,14 @@ const messageError = document.getElementById("message-error");
 
 const formStatus = document.getElementById("form-status");
 
+// 전송 버튼 가져오기
+const submitButton = contactForm.querySelector(
+    'button[type="submit"]'
+);
+
+// Formspree 전송 주소
+const formspreeEndpoint = "https://formspree.io/f/mzegeobr";
+
 // 이메일 형식 검사 함수
 function isValidEmail(email) {
 
@@ -188,7 +231,7 @@ function isValidEmail(email) {
 }
 
 // 폼 제출 이벤트
-contactForm.addEventListener("submit", (event) => {
+contactForm.addEventListener("submit", async (event) => {
 
     // 브라우저의 기본 제출 동작 방지
     event.preventDefault();
@@ -234,14 +277,53 @@ contactForm.addEventListener("submit", (event) => {
         return;
     }
 
-    // 검증 성공
-    formStatus.textContent =
-        "입력이 완료되었습니다. 현재 실제 이메일 전송 기능은 연결되어 있지 않습니다.";
+    // 전송 시작
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
 
-    // 입력창 초기화
-    contactForm.reset();
+    formStatus.textContent = "메시지를 전송하고 있습니다.";
+
+    try {
+
+        // Formspree로 데이터 전송
+        const response = await fetch(formspreeEndpoint, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        // 전송 실패 확인
+        if (!response.ok) {
+            throw new Error("이메일 전송에 실패했습니다.");
+        }
+
+        // 전송 성공
+        formStatus.textContent =
+            "메시지가 성공적으로 전송되었습니다! 감사합니다.";
+
+        // 성공한 경우에만 입력창 초기화
+        contactForm.reset();
+
+    } catch (error) {
+
+        // 오류 발생
+        console.error("이메일 전송 오류:", error);
+
+        formStatus.textContent =
+            "메시지 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+
+    } finally {
+
+        // 전송 버튼 원상 복구
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Message";
+
+    }
 
 });
+
 
 
 /* ========================================
@@ -273,5 +355,47 @@ window.addEventListener("scroll", () => {
         scrollTopButton.classList.remove("show");
 
     }
+
+});
+
+/* ========================================
+   6. 스크롤 애니메이션 (Scroll Reveal)
+======================================== */
+
+// 애니메이션을 적용할 요소 선택
+const revealElements = document.querySelectorAll(
+    ".section, .hero"
+);
+
+// 화면에 요소가 나타나는지 감지
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+        entries.forEach((entry) => {
+
+            // 요소가 화면에 들어왔을 때
+            if (entry.isIntersecting) {
+
+                // 애니메이션 실행
+                entry.target.classList.add("active");
+
+                // 한 번 실행한 요소는 감지 중단
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+// 선택한 요소들을 감지 대상으로 등록
+revealElements.forEach((element) => {
+
+    element.classList.add("reveal");
+    revealObserver.observe(element);
 
 });
