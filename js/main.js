@@ -519,3 +519,37 @@ revealElements.forEach((element) => {
     revealObserver.observe(element);
 
 });
+/* ========================================
+   7. Hero 타이핑 효과 (Typing Effect)
+======================================== */
+
+// 타이핑 효과를 적용할 HTML 요소
+const typingText = document.getElementById("typing-text");
+
+// 화면에 표시할 문장
+const typingMessage = "Developer in Progress.";
+
+// 현재 입력된 글자 위치
+let typingIndex = 0;
+
+// 한 글자씩 출력하는 함수
+function typeText() {
+
+    // 문장의 마지막 글자까지 출력했는지 확인
+    if (typingIndex < typingMessage.length) {
+
+        // 현재 글자를 HTML 요소에 추가
+        typingText.textContent += typingMessage.charAt(typingIndex);
+
+        // 다음 글자로 이동
+        typingIndex++;
+
+        // 100밀리초 후 다음 글자 출력
+        setTimeout(typeText, 100);
+
+    }
+
+}
+
+// 타이핑 효과 시작
+typeText();
