@@ -6,12 +6,26 @@
 // HTML 요소 가져오기
 const themeToggle = document.getElementById("theme-toggle");
 
+// 운영체제의 다크모드 설정 감지
+const systemTheme = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+);
+
 // 저장된 테마 설정 불러오기
 const savedTheme = localStorage.getItem("theme");
 
-// 저장된 테마가 라이트 모드라면 적용
-if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
+// 테마 적용 함수
+function applyTheme(theme) {
+
+    // 라이트모드 적용 여부 결정
+    document.body.classList.toggle(
+        "light-mode",
+        theme === "light"
+    );
+
+    // 버튼 아이콘 변경
+    updateThemeIcon();
+
 }
 
 // 현재 테마에 맞게 버튼 아이콘 설정
@@ -21,32 +35,51 @@ function updateThemeIcon() {
         document.body.classList.contains("light-mode");
 
     themeToggle.textContent = isLightMode ? "🌙" : "☀";
+
 }
 
-// 페이지 최초 실행 시 아이콘 설정
-updateThemeIcon();
+// 저장된 테마가 있으면 저장된 설정 우선 적용
+if (savedTheme === "light" || savedTheme === "dark") {
+
+    applyTheme(savedTheme);
+
+} else {
+
+    // 저장된 설정이 없으면 시스템 설정 적용
+    applyTheme(systemTheme.matches ? "dark" : "light");
+
+}
 
 // 테마 전환 버튼 클릭 이벤트
 themeToggle.addEventListener("click", () => {
-
-    // 테마 전환
-    document.body.classList.toggle("light-mode");
 
     // 현재 테마 확인
     const isLightMode =
         document.body.classList.contains("light-mode");
 
-    // 로컬스토리지에 테마 저장
-    localStorage.setItem(
-        "theme",
-        isLightMode ? "light" : "dark"
-    );
+    // 반대 테마 적용
+    const newTheme = isLightMode ? "dark" : "light";
 
-    // 버튼 아이콘 변경
-    updateThemeIcon();
+    applyTheme(newTheme);
+
+    // 사용자 선택을 로컬스토리지에 저장
+    localStorage.setItem("theme", newTheme);
 
 });
 
+// 사용자가 직접 테마를 선택하지 않은 경우에만
+// 운영체제 테마 변경을 자동으로 반영
+systemTheme.addEventListener("change", (event) => {
+
+    const currentSavedTheme = localStorage.getItem("theme");
+
+    if (currentSavedTheme === null) {
+
+        applyTheme(event.matches ? "dark" : "light");
+
+    }
+
+});
 
 /* ========================================
    2. 모바일 메뉴 열기 / 닫기
