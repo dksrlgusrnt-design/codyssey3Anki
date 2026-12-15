@@ -631,3 +631,41 @@ body.light-mode .social-links a:hover {
     opacity: 1;
     transform: translateY(0);
 }
+/* ========================================
+   프로젝트 언어별 필터 버튼
+======================================== */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0 30px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.filter-btn.active {
+    background-color: var(--orange);
+    border-color: var(--orange);
+    color: #101010;
+}
+
+/* 라이트 모드 */
+body.light-mode .filter-btn.active {
+    color: #ffffff;
+}

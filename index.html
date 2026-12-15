@@ -130,12 +130,27 @@
             <p>Explore my latest GitHub repositories.</p>
 
             <div id="project-status" aria-live="polite">
-                프로젝트를 불러올 준비 중입니다.
-            </div>
+    프로젝트를 불러올 준비 중입니다.
+</div>
 
-            <div id="project-list" class="project-grid">
-                <!-- GitHub API 데이터가 여기에 표시됩니다. -->
-            </div>
+<!-- 프로젝트 언어별 필터 버튼 -->
+<div id="project-filters" class="project-filters">
+
+    <button
+        type="button"
+        class="filter-btn active"
+        data-language="all"
+        aria-pressed="true"
+    >
+        전체
+    </button>
+
+</div>
+
+<!-- GitHub 프로젝트 목록 -->
+<div id="project-list" class="project-grid">
+    <!-- GitHub API 데이터가 여기에 표시됩니다. -->
+</div>
         </section>
 
         <!-- Contact -->

@@ -98,15 +98,165 @@ navMenu.querySelectorAll("a").forEach((link) => {
 
 
 /* ========================================
-   3. GitHub 프로젝트 자동 불러오기
+   3. GitHub 프로젝트 자동 불러오기 및 언어별 필터링
 ======================================== */
 
 // HTML 요소 가져오기
 const projectStatus = document.getElementById("project-status");
 const projectList = document.getElementById("project-list");
+const projectFilters = document.getElementById("project-filters");
 
 // GitHub 계정 정보
 const githubUsername = "dksrlgusrnt-design";
+
+// 전체 프로젝트 데이터를 저장할 변수
+let repositories = [];
+
+// 프로젝트 카드 화면에 표시하는 함수
+function renderProjects(selectedLanguage = "all") {
+
+    // 기존 프로젝트 카드 초기화
+    projectList.replaceChildren();
+
+    // filter()를 이용해 선택한 언어의 프로젝트만 추출
+    const filteredRepositories = repositories.filter((repo) => {
+
+        const language = repo.language || "언어 정보 없음";
+
+        return selectedLanguage === "all" ||
+               language === selectedLanguage;
+
+    });
+
+    // 검색 결과가 없는 경우
+    if (filteredRepositories.length === 0) {
+
+        projectStatus.textContent =
+            "선택한 언어의 프로젝트가 없습니다.";
+
+        return;
+
+    }
+
+    // 필터링된 프로젝트 카드 생성
+    filteredRepositories.forEach((repo) => {
+
+        // 카드 요소 생성
+        const card = document.createElement("article");
+        card.classList.add("project-card");
+
+        // 프로젝트 제목
+        const title = document.createElement("h3");
+        title.textContent = repo.name;
+
+        // 프로젝트 설명
+        const description = document.createElement("p");
+        description.textContent =
+            repo.description || "프로젝트 설명이 없습니다.";
+
+        // 프로그래밍 언어
+        const language = document.createElement("span");
+        language.textContent =
+            repo.language || "언어 정보 없음";
+
+        // 별 개수
+        const stars = document.createElement("span");
+        stars.textContent = `⭐ ${repo.stargazers_count}`;
+
+        // GitHub 바로가기
+        const link = document.createElement("a");
+        link.href = repo.html_url;
+        link.textContent = "GitHub 바로가기";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        // 카드에 요소 추가
+        card.append(title, description, language, stars, link);
+
+        // 프로젝트 목록에 카드 추가
+        projectList.appendChild(card);
+
+    });
+
+    // 현재 표시된 프로젝트 개수
+    projectStatus.textContent =
+        `총 ${filteredRepositories.length}개의 프로젝트를 표시하고 있습니다.`;
+
+}
+
+// 언어별 필터 버튼 생성 함수
+function createLanguageFilters() {
+
+    // 전체 버튼은 HTML에 이미 있으므로 나머지 버튼만 제거
+    projectFilters
+        .querySelectorAll('.filter-btn:not([data-language="all"])')
+        .forEach((button) => button.remove());
+
+    // 프로젝트에서 사용된 언어 목록 추출
+    const languages = [
+        ...new Set(
+            repositories.map((repo) =>
+                repo.language || "언어 정보 없음"
+            )
+        )
+    ];
+
+    // 언어별 버튼 생성
+    languages.forEach((language) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.classList.add("filter-btn");
+        button.dataset.language = language;
+        button.textContent = language;
+        button.setAttribute("aria-pressed", "false");
+
+        // 버튼 클릭 이벤트
+        button.addEventListener("click", () => {
+
+            // 선택된 언어에 해당하는 프로젝트 표시
+            renderProjects(language);
+
+            // 선택된 버튼 디자인 변경
+            updateActiveFilter(button);
+
+        });
+
+        projectFilters.appendChild(button);
+
+    });
+
+}
+
+// 현재 선택된 필터 버튼 표시 함수
+function updateActiveFilter(selectedButton) {
+
+    const filterButtons =
+        projectFilters.querySelectorAll(".filter-btn");
+
+    filterButtons.forEach((button) => {
+
+        button.classList.remove("active");
+        button.setAttribute("aria-pressed", "false");
+
+    });
+
+    selectedButton.classList.add("active");
+    selectedButton.setAttribute("aria-pressed", "true");
+
+}
+
+// 전체 프로젝트 버튼 클릭 이벤트
+const allFilterButton =
+    projectFilters.querySelector('[data-language="all"]');
+
+allFilterButton.addEventListener("click", () => {
+
+    renderProjects("all");
+    updateActiveFilter(allFilterButton);
+
+});
 
 // GitHub 저장소 불러오기 함수
 async function loadGitHubProjects() {
@@ -114,7 +264,8 @@ async function loadGitHubProjects() {
     try {
 
         // 로딩 상태 표시
-        projectStatus.textContent = "GitHub 프로젝트를 불러오는 중입니다.";
+        projectStatus.textContent =
+            "GitHub 프로젝트를 불러오는 중입니다.";
 
         // GitHub API 요청
         const response = await fetch(
@@ -123,68 +274,37 @@ async function loadGitHubProjects() {
 
         // 요청 실패 확인
         if (!response.ok) {
-            throw new Error("GitHub 데이터를 불러오지 못했습니다.");
+
+            throw new Error(
+                "GitHub 데이터를 불러오지 못했습니다."
+            );
+
         }
 
-        // JSON 데이터 변환
-        const repositories = await response.json();
+        // JSON 데이터 저장
+        repositories = await response.json();
 
-        // 기존 프로젝트 목록 초기화
-        projectList.replaceChildren();
-
-        // 저장소가 없는 경우
+        // 프로젝트가 없는 경우
         if (repositories.length === 0) {
-            projectStatus.textContent = "등록된 프로젝트가 없습니다.";
+
+            projectStatus.textContent =
+                "등록된 프로젝트가 없습니다.";
+
+            projectList.replaceChildren();
             return;
+
         }
 
-        // 프로젝트 카드 생성
-        repositories.forEach((repo) => {
+        // 언어별 필터 버튼 생성
+        createLanguageFilters();
 
-            // 카드 요소 생성
-            const card = document.createElement("article");
-            card.classList.add("project-card");
-
-            // 프로젝트 제목
-            const title = document.createElement("h3");
-            title.textContent = repo.name;
-
-            // 프로젝트 설명
-            const description = document.createElement("p");
-            description.textContent =
-                repo.description || "프로젝트 설명이 없습니다.";
-
-            // 프로그래밍 언어
-            const language = document.createElement("span");
-            language.textContent = repo.language || "언어 정보 없음";
-
-            // 별 개수
-            const stars = document.createElement("span");
-            stars.textContent = `⭐ ${repo.stargazers_count}`;
-
-            // GitHub 바로가기
-            const link = document.createElement("a");
-            link.href = repo.html_url;
-            link.textContent = "GitHub 바로가기";
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-
-            // 카드에 요소 추가
-            card.append(title, description, language, stars, link);
-
-            // 프로젝트 목록에 카드 추가
-            projectList.appendChild(card);
-
-        });
-
-        // 로딩 완료 표시
-        projectStatus.textContent =
-            `총 ${repositories.length}개의 프로젝트를 불러왔습니다.`;
+        // 전체 프로젝트 표시
+        renderProjects("all");
 
     } catch (error) {
 
-        // 오류 발생 시 메시지 표시
         console.error("GitHub API 오류:", error);
+
         projectStatus.textContent =
             "프로젝트를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
 
