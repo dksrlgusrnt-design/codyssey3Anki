@@ -110,7 +110,44 @@ CSS 변수로 색상과 디자인 요소를 관리하고 Flexbox와 Grid로 레�
 - 버튼과 카드의 Hover 및 Transition 효과
 - 카드에 Box-shadow 적용
 
-현재 CSS에 작성된 브레이크포인트는 768px와 480px이다. 공식 미션 PDF의 예시 기준(768px, 1024px)과는 다르므로, README에는 실제 코드 기준을 기록했다.
+현재 CSS에 작성된 브레이크포인트는 768px와 480px이다.
+공식 미션 PDF의 예시 기준(768px, 1024px)과는 다르므로,
+README에는 실제 코드 기준을 기록했다.
+
+#### 3.3.1 Hero 버튼 Hover 및 Transition
+
+Hero 영역의 버튼에 마우스를 올리면 배경색과 테두리색이
+주황색에서 네온 그린으로 변경되도록 구현했다.
+
+`transition: 0.3s`를 적용해 색상 변화가 부드럽게 진행되도록 했다.
+
+| Hover 적용 전 | Hover 적용 후 |
+|---|---|
+| <img src="docs/images/hero-button-normal.png" width="100%" alt="Hero 버튼 기본 상태"> | <img src="docs/images/hero-button-hover.png" width="100%" alt="Hero 버튼 Hover 상태"> |
+
+#### 3.3.2 Skills 카드 Hover 효과
+
+Skills 영역의 기술 카드에 마우스를 올리면 카드가 위로 8px 이동하고
+테두리색이 네온 그린으로 변경되도록 구현했다.
+
+`transition`을 이용해 위치와 테두리색의 변화가 자연스럽게 나타나도록 했다.
+
+| Hover 적용 전 | Hover 적용 후 |
+|---|---|
+| <img src="docs/images/skills-card-normal.png" width="100%" alt="Skills 카드 기본 상태"> | <img src="docs/images/skills-card-hover.png" width="100%" alt="Skills 카드 Hover 상태"> |
+
+#### 3.3.3 Projects 카드 Hover 및 Box-shadow
+
+Projects 영역의 프로젝트 카드에 마우스를 올리면 카드가 위로 6px 이동하고
+테두리색이 네온 그린으로 변경되도록 구현했다.
+
+또한 `box-shadow`를 적용해 카드 주변에 은은한 그림자 효과가 나타나도록 했다.
+
+| Hover 적용 전 | Hover 적용 후 |
+|---|---|
+| <img src="docs/images/projects-section.png" width="100%" alt="Projects 카드 기본 상태"> | <img src="docs/images/projects-card-hover.png" width="100%" alt="Projects 카드 Hover 및 그림자 효과"> |
+
+이를 통해 버튼과 카드에 사용자 동작에 반응하는 시각적 피드백을 구현했다.
 
 ### 3.4 JavaScript DOM 및 이벤트 처리
 
