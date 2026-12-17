@@ -4,8 +4,11 @@
 > Codyssey AI/SW 미션 1-1 결과물
 
 <p align="center">
-  **[배포 사이트 바로가기](https://dksrlgusrnt-design.github.io/codyssey3Anki/)** ·
-  **[GitHub 저장소](https://github.com/dksrlgusrnt-design/codyssey3Anki)**
+  <strong>
+    <a href="https://dksrlgusrnt-design.github.io/codyssey3Anki/">배포 사이트 바로가기</a>
+    ·
+    <a href="https://github.com/dksrlgusrnt-design/codyssey3Anki">GitHub 저장소</a>
+  </strong>
 </p>
 
 ---
@@ -255,14 +258,32 @@ Formspree를 연동해 문의 폼의 메시지를 실제 이메일로 전송했�
 
 ### BONUS 04. 시스템 다크모드 감지
 
-`window.matchMedia("(prefers-color-scheme: dark)")`로 운영체제의 색상 테마 설정을 감지하도록 구현했다.
+`window.matchMedia("(prefers-color-scheme: dark)")`를 사용해 운영체제의 색상 테마 설정을 감지하도록 구현했다.
 
-- 사용자가 저장한 테마가 있으면 저장된 값을 우선 적용
-- 저장된 값이 없으면 운영체제 테마 적용
-- 사용자가 직접 테마를 바꾸면 `localStorage`에 선택 저장
+- 사용자가 직접 선택한 테마가 `localStorage`에 저장되어 있으면 저장된 테마를 우선 적용
+- 저장된 테마가 없으면 운영체제의 색상 테마 설정을 적용
+- 사용자가 직접 테마를 변경하면 선택한 값을 `localStorage`에 저장
 - 운영체제 테마 변경 이벤트는 별도 사용자 설정이 없을 때 반영
 
-**검증 상태:** 저장된 테마 우선 적용과 수동 테마 전환은 확인했다. 운영체제 테마 변경 이벤트는 테스트 환경 제약으로 검증하지 못했다. 따라서 이 항목은 기능 구현과 실제 이벤트 검증을 구분해 기록한다.
+**동작 확인 결과**
+
+브라우저 개발자 도구에서 다음 항목을 확인했다.
+
+| 확인 항목 | 결과 |
+|---|---|
+| 운영체제 다크모드 감지 | `false` |
+| localStorage 저장값 | `"dark"` |
+| 실제 웹페이지 표시 | 다크모드 |
+
+운영체제는 라이트 모드로 감지되었지만, 이전에 사용자가 저장한 다크모드 설정이 우선 적용되어 웹페이지가 다크모드로 표시되는 것을 확인했다.
+
+이는 사용자 설정을 운영체제 설정보다 우선하도록 구현한 결과다.
+
+**검증 범위:** 운영체제 테마 감지 결과와 저장된 사용자 테마의 우선 적용을 확인했다. 운영체제 테마 변경 이벤트 자체의 실시간 동작은 테스트 환경 제약으로 별도 검증하지 못했다.
+
+<p align="center">
+  <img src="docs/images/theme-preference-check.png" alt="운영체제 테마 감지 및 localStorage 저장값 확인" width="900">
+</p>
 
 ---
 
