@@ -160,9 +160,90 @@ Projects 영역의 프로젝트 카드에 마우스를 올리면 카드가 위�
 - `classList.add()`, `remove()`, `toggle()`을 이용한 클래스 조작
 - 클릭, 입력, 제출, 스크롤 이벤트 처리
 
-<p align="center">
-  <img src="docs/images/hero-browser-inspection.png" alt="브라우저 화면과 개발자 도구 확인" width="760">
-</p>
+#### 3.4.1 DOM 요소 선택 (querySelector / querySelectorAll)
+
+- `querySelector()`를 사용하여 클래스 선택자와 일치하는 첫 번째 HTML 요소를 선택
+- `querySelectorAll()`을 사용하여 여러 HTML 요소를 NodeList 형태로 선택
+- 선택한 요소를 이후 이벤트 처리 및 화면 조작에 활용
+
+**실습 및 작동 검증**
+
+- `document.querySelector(".nav-menu")` 실행 결과 `<ul class="nav-menu">` 요소가 정상적으로 선택되는 것을 확인
+- `document.querySelectorAll(".section, .hero")` 실행 결과 총 5개의 HTML 요소가 NodeList 형태로 반환되는 것을 확인
+- Chrome 개발자 도구(Console)를 이용하여 실제 웹페이지에서 DOM 요소 선택 결과를 검증
+
+**검증 결과**
+
+- `querySelector()`: 메뉴 요소 1개 선택 확인
+- `querySelectorAll()`: 페이지 구성 요소 5개 선택 확인
+- 두 메서드 모두 정상 작동 확인
+
+<img src="docs/images/dom-element-selection.png" width="100%">
+
+#### 3.4.2 이벤트 연결 (addEventListener)
+
+- `addEventListener()`를 사용하여 HTML 요소에 이벤트 연결
+- `"click"` 이벤트를 통해 사용자의 버튼 클릭 감지
+- 이벤트 발생 시 지정된 JavaScript 함수 실행
+- 다크모드 및 라이트모드 전환 기능에 클릭 이벤트 적용
+
+**실습 및 작동 검증**
+
+- `document.getElementById("theme-toggle").click()` 명령어를 실행하여 테마 버튼의 클릭 이벤트 발생 확인
+- 클릭 이벤트 실행 후 라이트모드에서 다크모드로 화면이 변경되는 것을 확인
+- 동일한 명령어를 다시 실행하여 반대 테마로 전환되는 것을 확인
+- 브라우저 개발자 도구(Console)와 실제 웹페이지 화면을 통해 작동 결과 검증
+
+**이벤트 처리 과정**
+
+```mermaid
+flowchart TD
+    A["① 사용자 테마 버튼 클릭"] --> B["② addEventListener('click')<br/>클릭 이벤트 감지"]
+    B --> C["③ classList.contains()<br/>현재 테마 확인"]
+    C --> D["④ applyTheme(newTheme)<br/>반대 테마 결정 및 적용"]
+    D --> E["⑤ localStorage.setItem()<br/>선택한 테마 저장"]
+```
+
+**검증 결과**
+
+- 클릭 이벤트 정상 실행 확인
+- 다크모드 및 라이트모드 전환 확인
+- 테마 설정 저장 기능 확인
+
+**실제 작동 증빙**
+
+<img src="docs/images/dom-event-listener-evidence.png" width="100%">
+
+##### 3.4.3 DOM 요소 내용 읽기 및 변경 (textContent)
+
+- `document.querySelector()`를 사용하여 프로젝트 카드의 제목 요소 선택
+- `textContent` 속성으로 기존 텍스트 내용 확인
+- `textContent`에 새로운 문자열을 할당하여 DOM 요소의 내용 변경
+- 개발자 도구(Console)에서 실행한 결과가 실제 웹페이지에 반영되는 것을 확인
+
+**실습 및 작동 검증**
+
+- 기존 프로젝트 제목: `codyssey3Anki`
+- 변경 테스트: `textContent 작동 테스트`
+- 콘솔 실행 결과와 실제 화면의 변경 결과 확인
+
+![textContent DOM 조작 테스트](docs/images/dom-textcontent-test.png)
+
+##### 3.4.4 DOM 요소 동적 생성 및 추가 (createElement, appendChild)
+
+- `document.createElement()`를 사용하여 새로운 HTML 요소 생성
+- `classList.add()`를 이용하여 CSS 클래스 지정
+- `textContent`를 활용하여 생성한 요소에 텍스트 입력
+- `append()`를 이용하여 부모 요소 내부에 자식 요소 배치
+- `appendChild()`를 사용하여 완성된 카드를 프로젝트 목록에 추가
+
+**실습 및 작동 검증**
+
+- 개발자 도구(Console)에서 새로운 프로젝트 카드 생성
+- 제목과 설명 요소를 동적으로 구성
+- `appendChild()` 실행 후 실제 웹페이지에 카드가 추가되는 것을 확인
+
+![DOM 요소 동적 생성 및 추가 테스트](docs/images/dom-createelement-appendchild.png)
 
 ### 3.5 필수 인터랙션 구현
 
@@ -178,10 +259,6 @@ Projects 영역의 프로젝트 카드에 마우스를 올리면 카드가 위�
 ### 3.6 Contact 폼 UX 및 유효성 검사
 
 본미션의 폼 요구사항에 맞춰 이름, 이메일, 메시지 입력 필드와 필수값·이메일 형식 검사를 구현했다. 오류 메시지는 입력 필드 근처에 표시하도록 구성했다.
-
-<p align="center">
-  <img src="docs/images/contact-form.png" alt="Contact 문의 폼" width="620">
-</p>
 
 <p align="center">
   <img src="docs/images/contact-form-validation.png" alt="Contact 입력 검증 안내" width="620">
